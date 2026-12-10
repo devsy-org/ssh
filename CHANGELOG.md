@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.2.13](https://github.com/devsy-org/ssh/compare/v1.2.12...v1.2.13) (2026-12-10)
+
+
+### Bug Fixes
+
+* **deps:** update module golang.org/x/crypto to v0.61.0 ([#51](https://github.com/devsy-org/ssh/issues/51)) ([8f542a0](https://github.com/devsy-org/ssh/commit/8f542a0402a65f1368c07541c0816f34c30fe446))
+
 ## [1.2.12](https://github.com/devsy-org/ssh/compare/v1.2.11...v1.2.12) (2026-12-05)
 
 
