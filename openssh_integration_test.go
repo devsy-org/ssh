@@ -4,12 +4,14 @@ package ssh
 
 import (
 	"bufio"
+	"bytes"
 	"context"
 	"fmt"
 	"io"
 	"net"
 	"os/exec"
 	"strconv"
+	"sync"
 	"testing"
 	"time"
 )
@@ -71,10 +73,8 @@ func TestOpenSSHDynamicForwardingSurvivesKeepAliveDeadline(t *testing.T) {
 		"-p", sshPortText,
 		"test@127.0.0.1",
 	)
-	stderr, err := cmd.StderrPipe()
-	if err != nil {
-		t.Fatal(err)
-	}
+	var stderr bytes.Buffer
+	cmd.Stderr = &stderr
 	if err := cmd.Start(); err != nil {
 		t.Fatal(err)
 	}
@@ -85,15 +85,15 @@ func TestOpenSSHDynamicForwardingSurvivesKeepAliveDeadline(t *testing.T) {
 		net.JoinHostPort("127.0.0.1", strconv.Itoa(socksPort)),
 		5*time.Second,
 	); err != nil {
-		b, _ := io.ReadAll(stderr)
-		t.Fatalf("OpenSSH SOCKS listener did not start: %v: %s", err, b)
+		cancel()
+		<-waitDone
+		t.Fatalf("OpenSSH SOCKS listener did not start: %v: %s", err, stderr.String())
 	}
 
 	time.Sleep(1 * time.Second)
 	select {
 	case err := <-waitDone:
-		b, _ := io.ReadAll(stderr)
-		t.Fatalf("OpenSSH exited after keepalive deadline: %v: %s", err, b)
+		t.Fatalf("OpenSSH exited after keepalive deadline: %v: %s", err, stderr.String())
 	default:
 	}
 
@@ -111,6 +111,24 @@ func TestOpenSSHDynamicForwardingSurvivesKeepAliveDeadline(t *testing.T) {
 			t.Fatalf("forward %d: got %q, want %q", i, got, payload)
 		}
 	}
+
+	var forwards sync.WaitGroup
+	for i := 0; i < 10; i++ {
+		payload := fmt.Sprintf("concurrent-%d", i)
+		forwards.Add(1)
+		go func() {
+			defer forwards.Done()
+			got, err := socksRoundTrip(
+				net.JoinHostPort("127.0.0.1", strconv.Itoa(socksPort)),
+				echoLn.Addr().String(),
+				payload,
+			)
+			if err != nil || got != payload {
+				t.Errorf("%s: got %q err=%v", payload, got, err)
+			}
+		}()
+	}
+	forwards.Wait()
 
 	time.Sleep(1 * time.Second)
 	if got, err := socksRoundTrip(

@@ -43,6 +43,9 @@ func TestOpenChannelSetLifecycle(t *testing.T) {
 	}
 
 	set.remove(first)
+	if got := set.any(); got != gossh.Channel(second) {
+		t.Fatalf("any() after repeated removal = %v, want second channel", got)
+	}
 	set.remove(second)
 	if got := set.any(); got != nil {
 		t.Fatalf("empty set after removals returned %v", got)
@@ -73,23 +76,6 @@ func TestOpenChannelSetConcurrentAccess(t *testing.T) {
 	}
 	wg.Wait()
 
-	for _, ch := range channels {
-		for {
-			set.mu.Lock()
-			found := false
-			for _, existing := range set.chans {
-				if existing == ch {
-					found = true
-					break
-				}
-			}
-			set.mu.Unlock()
-			if !found {
-				break
-			}
-			set.remove(ch)
-		}
-	}
 	if got := set.any(); got != nil {
 		t.Fatalf("set not empty after concurrent lifecycle test: %v", got)
 	}
