@@ -208,7 +208,7 @@ func socksRoundTrip(socksAddr, targetAddr, payload string) (string, error) {
 		ip[2],
 		ip[3],
 		byte(port >> 8), //nolint:gosec
-		byte(port),
+		byte(port),      //nolint:gosec
 	}
 	if _, err := conn.Write(request); err != nil {
 		return "", err
