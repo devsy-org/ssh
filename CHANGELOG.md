@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.2.15](https://github.com/devsy-org/ssh/compare/v1.2.14...v1.2.15) (2026-12-27)
+
+
+### Bug Fixes
+
+* mark the module as no longer maintained ([#59](https://github.com/devsy-org/ssh/issues/59)) ([9764971](https://github.com/devsy-org/ssh/commit/9764971d13655b871e3ec4cde06c3afe6fcf7401))
+
 ## [1.2.14](https://github.com/devsy-org/ssh/compare/v1.2.13...v1.2.14) (2026-12-16)
 
 
