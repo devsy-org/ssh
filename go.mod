@@ -1,3 +1,4 @@
+// Deprecated: no longer maintained; the code moved into github.com/devsy-org/devsy.
 module github.com/devsy-org/ssh
 
 go 1.26.0

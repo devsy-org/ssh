@@ -1,5 +1,9 @@
 # devsy-org/ssh
 
+> **No longer maintained.** Devsy keeps this code inside
+> [devsy-org/devsy](https://github.com/devsy-org/devsy). Published versions keep
+> working, but they get no more fixes.
+
 [![Go Reference](https://pkg.go.dev/badge/github.com/devsy-org/ssh.svg)](https://pkg.go.dev/github.com/devsy-org/ssh)
 
 A higher-level Go API for building SSH servers, wrapping
