@@ -1,12 +1,16 @@
 # devsy-org/ssh
 
+> **No longer maintained.** Devsy keeps this code inside
+> [devsy-org/devsy](https://github.com/devsy-org/devsy). Published versions keep
+> working, but they get no more fixes.
+
 [![Go Reference](https://pkg.go.dev/badge/github.com/devsy-org/ssh.svg)](https://pkg.go.dev/github.com/devsy-org/ssh)
 
 A higher-level Go API for building SSH servers, wrapping
 [golang.org/x/crypto/ssh](https://pkg.go.dev/golang.org/x/crypto/ssh).
 Designed to feel as simple as `net/http`.
 
-This is a maintained fork of [gliderlabs/ssh](https://github.com/gliderlabs/ssh).
+This is a fork of [gliderlabs/ssh](https://github.com/gliderlabs/ssh).
 
 ## Quick Start
 
@@ -136,11 +140,6 @@ See the [`_examples`](./_examples) directory for working demos:
 ## API Reference
 
 [pkg.go.dev/github.com/devsy-org/ssh](https://pkg.go.dev/github.com/devsy-org/ssh)
-
-## Contributing
-
-Pull requests are welcome. For API design changes, please open an issue first
-to discuss.
 
 ## License
 
